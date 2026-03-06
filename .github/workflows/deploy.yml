@@ -1,0 +1,51 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Allow manual re-deployment from the Actions UI
+  workflow_dispatch:
+
+# Grant OIDC token permissions required for the Pages deployment API.
+# No personal access token or deploy key is needed.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Prevent race conditions if two pushes arrive in quick succession.
+# An in-progress deployment is NOT cancelled — it finishes first.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    # The environment block surfaces the deployed URL in the Actions summary
+    # and in the repo's Deployments panel.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Configures Pages and validates the repo's Pages settings.
+      # Requires: Settings → Pages → Source → "GitHub Actions" (one-time setup).
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # Packages the repo root as a Pages artifact.
+      # The action automatically excludes .git/ and .github/ directories.
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      # Deploys the artifact via the Pages API and outputs the live URL.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

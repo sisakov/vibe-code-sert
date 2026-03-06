@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate of Completion — Vibe Code Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/certificate.css">
+</head>
+<body>
+
+<!-- SVG Symbol Definitions (hidden, referenced by <use> elements below) -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+  <defs>
+
+    <!--
+      Corner ornament — top-left orientation.
+      TR / BL / BR variants use CSS transforms: scaleX(-1) / scaleY(-1) / scale(-1).
+      Uses currentColor for the main fill (driven by CSS `color` on the <svg> element)
+      and hardcoded fallback values where parchment cutout color is needed.
+    -->
+    <symbol id="corner-ornament" viewBox="0 0 72 72">
+      <!-- Outer L-bracket: vertical bar -->
+      <rect x="0" y="0" width="8" height="72" fill="currentColor"/>
+      <!-- Outer L-bracket: horizontal bar -->
+      <rect x="8" y="0" width="64" height="8" fill="currentColor"/>
+
+      <!-- Inner thin bracket lines (inset ~12px) -->
+      <rect x="12" y="12" width="2.5" height="55" fill="currentColor"/>
+      <rect x="14.5" y="12" width="52" height="2.5" fill="currentColor"/>
+
+      <!-- Corner medallion — layered circles creating a rosette -->
+      <circle cx="8" cy="8" r="14" fill="currentColor"/>
+      <circle cx="8" cy="8" r="10" fill="#f5e6c8"/>
+      <circle cx="8" cy="8" r="6"  fill="currentColor"/>
+      <circle cx="8" cy="8" r="2.5" fill="#f5e6c8"/>
+
+      <!-- Diamond cutouts along the outer vertical bar -->
+      <polygon points="4,30 8,34 4,38 0,34" fill="#f5e6c8"/>
+      <polygon points="4,51 8,55 4,59 0,55" fill="#f5e6c8"/>
+
+      <!-- Diamond cutouts along the outer horizontal bar -->
+      <polygon points="30,4 34,8 38,4 34,0" fill="#f5e6c8"/>
+      <polygon points="51,4 55,8 59,4 55,0" fill="#f5e6c8"/>
+
+      <!-- Scroll flourish at the open end of the vertical bar -->
+      <path d="M 0 66 C 0 72 4 75 8 72 C 12 69 10 64 6 64 C 3 64 0 67 1 70"
+            stroke="currentColor" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Scroll flourish at the open end of the horizontal bar -->
+      <path d="M 66 0 C 72 0 75 4 72 8 C 69 12 64 10 64 6 C 64 3 67 0 70 1"
+            stroke="currentColor" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+  </defs>
+</svg>
+
+<main class="page">
+  <article class="certificate">
+
+    <div class="border-frame">
+
+      <!-- ── Corner ornaments ─────────────────────────── -->
+      <svg class="corner-ornament tl" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><use href="#corner-ornament"/></svg>
+      <svg class="corner-ornament tr" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><use href="#corner-ornament"/></svg>
+      <svg class="corner-ornament bl" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><use href="#corner-ornament"/></svg>
+      <svg class="corner-ornament br" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><use href="#corner-ornament"/></svg>
+
+      <!-- ── Header ───────────────────────────────────── -->
+      <header class="cert-header">
+
+        <!-- Inline wax seal SVG -->
+        <svg class="cert-seal" viewBox="0 0 120 120"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img" aria-label="Vibe Code Academy — Certified Seal">
+          <defs>
+            <radialGradient id="wax-grad" cx="36%" cy="30%" r="65%" gradientUnits="objectBoundingBox">
+              <stop offset="0%"   stop-color="#d45050"/>
+              <stop offset="50%"  stop-color="#8B1A1A"/>
+              <stop offset="100%" stop-color="#4a0808"/>
+            </radialGradient>
+            <!-- Circular text paths -->
+            <path id="arc-top" d="M60,60 m-44,0 a44,44 0 1,1 88,0"/>
+            <path id="arc-bot" d="M60,60 m-44,0 a44,44 0 0,0 88,0"/>
+          </defs>
+
+          <!-- Scalloped wax edge — 20-point star polygon simulating wax drips -->
+          <path d="
+            M60,4   L63,15  L72,9   L71,21  L82,19  L77,30
+            L89,32  L81,42  L93,48  L82,54  L92,63  L80,65
+            L85,77  L73,75  L72,87  L61,82  L55,93  L48,83
+            L36,87  L35,75  L23,77  L28,65  L16,63  L26,54
+            L15,48  L27,42  L19,32  L31,30  L26,19  L37,21
+            L36,9   L47,15  Z"
+            fill="url(#wax-grad)"/>
+
+          <!-- Outer gold ring -->
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#c9a84c" stroke-width="2.5" opacity="0.85"/>
+
+          <!-- Top arc text: institution + certified -->
+          <text font-family="Cinzel, 'Times New Roman', serif"
+                font-size="7.5" fill="#f0d080" letter-spacing="2.5">
+            <textPath href="#arc-top" startOffset="3%">
+              ✦ VIBE CODE ACADEMY ✦ CERTIFIED
+            </textPath>
+          </text>
+
+          <!-- Bottom arc text: year in Roman numerals -->
+          <text font-family="Cinzel, 'Times New Roman', serif"
+                font-size="7" fill="#f0d080" letter-spacing="3">
+            <textPath href="#arc-bot" startOffset="25%">✦ MMXXVI ✦</textPath>
+          </text>
+
+          <!-- Inner circle (deeper red) -->
+          <circle cx="60" cy="60" r="33" fill="#6B1010" stroke="#c9a84c" stroke-width="1.5"/>
+
+          <!-- 5-pointed star emblem -->
+          <path d="M60,34 L64,49 L79,45 L68,56.5 L73,72 L60,63.5 L47,72 L52,56.5 L41,45 L56,49 Z"
+                fill="#c9a84c"/>
+
+          <!-- Star center detail -->
+          <circle cx="60" cy="60" r="7"   fill="#8B1A1A" stroke="#c9a84c" stroke-width="1"/>
+          <circle cx="60" cy="60" r="3.5" fill="#c9a84c"/>
+        </svg>
+
+        <p class="cert-institution">Vibe Code Academy</p>
+        <p class="cert-label"><em>This certifies that</em></p>
+      </header>
+
+      <!-- ── Body ─────────────────────────────────────── -->
+      <section class="cert-body">
+
+        <h1 class="cert-recipient" id="recipient">[Recipient Name]</h1>
+
+        <hr class="ornament-rule">
+
+        <p class="cert-descriptor">has successfully completed the program of study in</p>
+
+        <h2 class="cert-course" id="course">Vibe Coding Fundamentals</h2>
+
+        <p class="cert-date">
+          Awarded on <time id="date">[Date]</time>
+        </p>
+
+      </section>
+
+      <!-- ── Footer ───────────────────────────────────── -->
+      <footer class="cert-footer">
+
+        <div class="signature-block">
+          <hr class="sig-line">
+          <p class="sig-name" id="sig-name">Stas Isakov</p>
+          <p class="sig-title">Instructor &amp; Founder</p>
+        </div>
+
+        <div id="qr-container">
+          <p class="qr-label">Scan to Verify</p>
+        </div>
+
+      </footer>
+
+    </div><!-- /.border-frame -->
+
+  </article>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        defer crossorigin="anonymous"></script>
+<script src="assets/js/certificate.js" defer></script>
+
+</body>
+</html>
