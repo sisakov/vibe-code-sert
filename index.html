@@ -168,6 +168,35 @@
   </article>
 </main>
 
+<!-- ── Name Prompt Overlay ──────────────────────────────────── -->
+<div id="name-prompt" class="prompt-overlay" role="dialog"
+     aria-modal="true" aria-labelledby="prompt-title">
+  <div class="prompt-card">
+
+    <p class="prompt-eyebrow">Vibe Code Academy</p>
+    <p class="prompt-ornament">◆──────────◆</p>
+    <h2 class="prompt-title" id="prompt-title">Certificate of Completion</h2>
+    <p class="prompt-subtitle">Enter the recipient's name to generate the certificate</p>
+
+    <form id="name-form" class="prompt-form" autocomplete="off" novalidate>
+      <label class="prompt-label" for="name-input">Recipient Name</label>
+      <input
+        type="text"
+        id="name-input"
+        class="prompt-input"
+        placeholder="e.g. Alice Smith"
+        maxlength="80"
+        autofocus
+        required
+      >
+      <button type="submit" class="prompt-btn">
+        Generate Certificate <span class="prompt-btn-arrow" aria-hidden="true">→</span>
+      </button>
+    </form>
+
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
         defer crossorigin="anonymous"></script>
 <script src="assets/js/certificate.js" defer></script>

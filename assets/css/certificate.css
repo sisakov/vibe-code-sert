@@ -54,8 +54,12 @@ body {
     0 4px 12px rgba(60, 40, 10, 0.25),
     0 12px 40px rgba(60, 40, 10, 0.18),
     inset 0 0 60px rgba(180, 130, 50, 0.08);
-  /* Fade-in on load */
-  animation: cert-appear 0.7s ease-out both;
+}
+
+/* Animation is triggered by JS (via .animate-in) so it plays after the
+   prompt is dismissed, not on the initial page load. */
+.certificate.animate-in {
+  animation: cert-appear 0.65s ease-out 0.3s both;
 }
 
 @keyframes cert-appear {
@@ -336,6 +340,170 @@ body {
   }
 }
 
+/* ── Name Prompt Overlay ─────────────────────────────────────── */
+.prompt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(35, 20, 5, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: opacity 0.45s ease;
+}
+
+.prompt-overlay.dismissed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prompt-card {
+  position: relative;
+  background: var(--parchment-bg);
+  background-image:
+    radial-gradient(ellipse at 30% 25%, rgba(255, 255, 220, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse at 72% 78%, rgba(160, 110, 30, 0.18) 0%, transparent 50%);
+  border: 3px solid var(--border-dark);
+  max-width: 440px;
+  width: 100%;
+  padding: 2.4rem 2.5rem 2rem;
+  text-align: center;
+  box-shadow:
+    0 20px 60px rgba(15, 8, 0, 0.65),
+    0 4px 16px rgba(15, 8, 0, 0.35);
+  animation: prompt-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes prompt-rise {
+  from { opacity: 0; transform: translateY(28px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Inner gold border */
+.prompt-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--border-gold);
+  pointer-events: none;
+}
+
+.prompt-eyebrow {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  color: var(--border-dark);
+  margin-bottom: 0.4rem;
+}
+
+.prompt-ornament {
+  color: var(--border-gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+  user-select: none;
+}
+
+.prompt-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--parchment-accent);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.prompt-subtitle {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--parchment-ink);
+  opacity: 0.72;
+  margin-bottom: 1.7rem;
+}
+
+.prompt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.prompt-label {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--parchment-ink);
+  text-align: left;
+}
+
+.prompt-input {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--parchment-ink);
+  background: rgba(255, 248, 225, 0.8);
+  border: 1.5px solid var(--border-gold);
+  padding: 0.6rem 0.9rem;
+  outline: none;
+  text-align: center;
+  letter-spacing: 0.02em;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prompt-input:focus {
+  border-color: var(--border-dark);
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.22);
+}
+
+.prompt-input::placeholder {
+  color: var(--parchment-ink);
+  opacity: 0.38;
+  font-style: italic;
+}
+
+.prompt-btn {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--parchment-bg);
+  background: var(--border-dark);
+  border: 2px solid var(--border-dark);
+  padding: 0.78rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.prompt-btn:hover {
+  background: var(--parchment-accent);
+  border-color: var(--parchment-accent);
+}
+
+.prompt-btn:active {
+  transform: scale(0.98);
+}
+
+.prompt-btn-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.prompt-btn:hover .prompt-btn-arrow {
+  transform: translateX(3px);
+}
+
 /* ── Print Styles ────────────────────────────────────────────── */
 @media print {
   @page {
@@ -354,6 +522,10 @@ body {
     min-height: unset;
     padding: 0;
     background: none;
+  }
+
+  .prompt-overlay {
+    display: none;
   }
 
   .certificate {
